@@ -44,10 +44,3 @@ We provide a detailed overview of the main parameters used in our experiments. A
 | `dataset`             | CSI         | Dataset used for experiments                     |
 | `env`                 | stock       | Environment used in experiments                 |
 
----
-
-## Notes
-
-- The supplementary materials are **not meant to replace the paper**, but to provide transparency and reproducibility for reviewers and readers.  
-- This repository focuses solely on **parameter details**; no code is included.  
-- For any questions regarding the implementation or datasets, please contact the corresponding author.
