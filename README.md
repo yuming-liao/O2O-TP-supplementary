@@ -1,56 +1,53 @@
 # O2O-TP-supplementary
 Supplementary materials for the paper "O2O-TP: An Offline-to-Online Transformer-based Reinforcement Learning Approach for Portfolio Management"
 
-# O2O-TP: An Offline-to-Online Transformer-based Reinforcement Learning Approach for Portfolio Management
+This repository provides **supplementary materials** for the paper, including additional details that were requested during the peer review process. It is intended to clarify and provide transparency regarding our methods, experiments, and implementation.
 
-This repository provides **supplementary materials** for the paper:
+## Parameter Details
 
-> **O2O-TP: An Offline-to-Online Transformer-based Reinforcement Learning Approach for Portfolio Management**
+We provide a detailed overview of the main parameters used in our experiments. All values correspond to the configurations reported in the paper.
 
-The purpose of this repository is to improve **clarity, transparency, and reproducibility** by providing additional experimental details that could not be fully included in the main paper due to space constraints.
+### Model Parameters
 
----
+| Parameter             | Value        | Description                                      |
+|-----------------------|-------------|-------------------------------------------------|
+| `K`                   | 20          | Context length (number of historical steps)     |
+| `embed_dim`           | 128         | Dimension of token embeddings                   |
+| `n_layer`             | 5           | Number of transformer layers                    |
+| `n_head`              | 1           | Number of attention heads                        |
+| `activation`          | ReLU        | Activation function in transformer layers      |
+| `dropout`             | 0.1         | Dropout rate                                   |
 
-## Contents
+### Training Parameters
 
-This repository contains the following materials:
+| Parameter             | Value        | Description                                      |
+|-----------------------|-------------|-------------------------------------------------|
+| `batch_size`          | 128         | Training batch size                             |
+| `learning_rate`       | 6e-5        | Initial learning rate                           |
+| `weight_decay`        | 1e-4        | Weight decay for optimizer                      |
+| `warmup_steps`        | 400         | Number of warmup steps for learning rate       |
+| `max_pretrain_iters`  | 1           | Number of pretraining iterations               |
+| `num_updates_per_pretrain_iter` | 2000 | Updates per pretraining iteration             |
+| `max_online_iters`    | 2           | Number of online fine-tuning iterations        |
+| `num_updates_per_online_iter` | 150 | Updates per online iteration                    |
+| `replay_size`         | 8000        | Replay buffer size                              |
+| `reward_scale`        | 1           | Scaling factor for reward                       |
 
-### 1. Configuration Files (`configs/`)
-Complete hyper-parameter configurations used in:
-- Main experiments
-- Ablation studies
-- Offline pretraining and online adaptation stages
+### Evaluation Parameters
 
-These configurations correspond directly to the experimental settings described in the paper.
-
----
-
-### 2. Experimental Results (`results/`)
-Additional experimental results, including:
-- Full result tables across datasets and metrics
-- Supplementary statistics (e.g., aggregated results across different random seeds)
-- Additional figures referenced during the rebuttal process
-
-No new experimental claims are introduced beyond those reported in the main paper.
-
----
-
-### 3. Clarifications and Notes (`notes/`)
-This folder provides brief clarifications addressing specific reviewer questions, such as:
-- Design choices and modeling assumptions
-- Evaluation protocols and metric selection
-- Explanations of components that were briefly described in the main paper
-
----
-
-## Important Notes
-
-- The main paper already includes detailed ablation analysis and primary experimental findings.
-- This repository is intended **only as supplementary material** and does **not** introduce new models, datasets, or claims.
-- The contents are provided to facilitate verification and understanding of the reported results.
+| Parameter             | Value        | Description                                      |
+|-----------------------|-------------|-------------------------------------------------|
+| `eval_context_length` | 10          | Number of historical steps used in evaluation  |
+| `eval_rtg`            | 70          | Target return for evaluation                    |
+| `online_rtg`          | 90          | Target return for online fine-tuning           |
+| `device`              | CUDA        | Device used for evaluation                       |
+| `dataset`             | CSI         | Dataset used for experiments                     |
+| `env`                 | stock       | Environment used in experiments                 |
 
 ---
 
-## Contact
+## Notes
 
-For questions regarding the supplementary materials, please refer to the main paper.
+- The supplementary materials are **not meant to replace the paper**, but to provide transparency and reproducibility for reviewers and readers.  
+- This repository focuses solely on **parameter details**; no code is included.  
+- For any questions regarding the implementation or datasets, please contact the corresponding author.
