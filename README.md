@@ -9,42 +9,67 @@ We provide a detailed overview of the main parameters used in our experiments. A
 
 ### Model Parameters
 
-| Parameter   | Value | Description                                 |
-| ----------- | ----- | ------------------------------------------- |
-| `embed_dim` | 128   | Dimension of token embeddings               |
-| `n_layer`   | 5     | Number of transformer layers                |
-| `n_head`    | 1     | Number of attention heads                   |
-| `dropout`   | 0.1   | Dropout rate                                |
-| `u`         | 40    | Context length (number of historical steps) |
+| Parameter             | Value / Options        | Description                                 |
+| --------------------- | ---------------------- | ------------------------------------------- |
+| `embed_dim`           | 128                    | Dimension of token embeddings               |
+| `n_layer`             | 5                      | Number of transformer layers                |
+| `n_head`              | 1                      | Number of attention heads                   |
+| `dropout`             | 0.1                    | Dropout rate                                |
+| `activation_function` | relu (`relu` / `tanh`) | Activation function in transformer layers   |
+| `u`                   | 40                     | Context length (number of historical steps) |
+
 
 
 ### Training Parameters
 
-| Parameter                     | Value                   | Description                                 |
-| ----------------------------- | ----------------------- | ------------------------------------------- |
-| `batch_size`                  | 64                      | Training batch size                         |
-| `learning_rate`               | 1e-4                    | Actor learning rate                         |
-| `critic_learning_rate`        | 1e-4                    | Critic learning rate                        |
-| `weight_decay`                | 1e-4                    | Weight decay for optimizer                  |
-| `warmup_steps`                | 10000                   | Number of warmup steps for learning rate    |
-| `max_iters`                   | 10                      | Maximum offline / pretraining iterations    |
-| `num_steps_per_iter`          | 4000                    | Steps per iteration                         |
-| `max_online_iters`            | 10                      | Number of online fine-tuning iterations     |
-| `num_updates_per_online_iter` | 1000                    | Updates per online iteration                |
+| Parameter              | Value / Options                                                | Description                              |
+| ---------------------- | -------------------------------------------------------------- | ---------------------------------------- |
+| `dataset`              | hightech (`hightech` / `dow` / `ndx` / `mdax` )                | Dataset used for training                |
+| `batch_size`           | 64                                                             | Training batch size                      |
+| `learning_rate`        | 1e-4                                                           | Actor learning rate                      |
+| `critic_learning_rate` | 1e-4                                                           | Critic learning rate                     |
+| `weight_decay`         | 1e-4                                                           | Weight decay for optimizer               |
+| `warmup_steps`         | 10000                                                          | Number of warmup steps for learning rate |
+| `max_iters`            | 10                                                             | Maximum offline / pretraining iterations |
+| `num_steps_per_iter`   | 4000                                                           | Steps per iteration                      |
+| `replay_size`          | 1000                                                           | Replay buffer size                       |
+| `epsilon`              | 0.1                                                            | Epsilon for exploration / online noise   |
+
 
 
 ### Dirichlet Actor Parameters
-| Parameter        | Value     | Description                                    |
-| ---------------- | --------- | ---------------------------------------------- |
-| `dirichlet_tau`  | 50        | Temperature controlling exploration smoothness |
-| `dirichlet_beta` | 1.0       | Dirichlet beta parameter                       |
-| `entropy_coef`   | 0.0       | Entropy regularization coefficient             |
+| Parameter          | Value / Options                  | Description                                    |
+| ------------------ | -------------------------------- | ---------------------------------------------- |
+| `loss_mode`        | dirichlet (`dirichlet` / `mse`)  | Loss function mode for Dirichlet actor         |
+| `dirichlet_tau`    | 50                               | Temperature controlling exploration smoothness |
+| `dirichlet_beta`   | 1.0                              | Dirichlet beta parameter                       |
+| `entropy_coef`     | 0.0                              | Entropy regularization coefficient             |
+| `stoch_strategy`   | dirichlet (`none` / `dirichlet`) | Stochastic strategy for action sampling        |
+| `dirichlet_alpha`  | 20.0                             | Concentration parameter ((\alpha_\theta))      |
+| `dirichlet_mix`    | 0.0                              | Mixing ratio for Dirichlet distribution        |
+| `dirichlet_center` | pred (`pred` / `uniform`)        | Centering strategy for Dirichlet               |
+
+
+### Online Fine-tuning
+| Parameter                     | Value / Options | Description                                                                                                                                             |
+| ----------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `replay_size`                 | 1000            | Maximum number of samples stored in the replay buffer. Historical state, action, reward, and next-state trajectories are saved here for online updates. |
+| `aw_beta`                     | 1.0             | Weighting factor for importance sampling or prioritized updates within the replay buffer.                                                               |
+| `num_updates_per_online_iter` | 300             | Number of gradient updates performed per online iteration, sampling from the replay buffer.                                                             |
+| `rollout_horizon`             | 40              | Number of steps per rollout window used to collect trajectories into the buffer.                                                                        |
+| `trade_stride`                | 20              | Sliding step for moving the rollout window when adding new trajectories to the buffer.                                                                  |
+
 
 
 ### Evaluation Parameters
 
-| Parameter             | Value | Description                               |
-| --------------------- | ----- | ----------------------------------------- |
-| `eval_horizon`        | 40    | Number of steps to evaluate               |
+| Parameter             | Value / Options             | Description                               |
+| --------------------- | --------------------------- | ----------------------------------------- |
+| `eval_horizon`        | 40                          | Number of steps to evaluate               |
+| `eval_stoch_strategy` | none (`none` / `dirichlet`) | Stochastic strategy during evaluation     |
+| `device`              | cuda (`cuda` / `cpu`)       | Device used for evaluation                |
+| `log_to_tb`           | True (`True` / `False`)     | Enable TensorBoard logging                |
+
+
 
 
