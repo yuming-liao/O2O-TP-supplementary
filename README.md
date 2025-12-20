@@ -72,24 +72,27 @@ We provide a detailed overview of the main parameters used in our experiments. A
 
 ## Metric Rationale
 
-We evaluate performance using both return and risk-adjusted measures to comprehensively assess portfolio strategies:
+## Metric Rationale
 
-  Cumulative Wealth (CW): measures overall capital growth over the investment horizon.
-  
-  Annualized Percentage Yield (APY): captures annualized returns.
-  
-  Certainty Equivalent Return (CER): quantifies risk-adjusted return based on investors’ risk preferences.
-  
-  Annualized Sharpe Ratio (ASR): evaluates return relative to volatility, reflecting risk-adjusted performance.
-  
-  Sortino Ratio (SoR): assesses downside-risk-adjusted return, focusing on negative deviations.
-  
-  Calmar Ratio (CR): compares returns relative to maximum drawdown, highlighting performance under extreme losses.
-  
-  Maximum Drawdown (MD): measures peak-to-trough loss, indicating potential worst-case capital decline.
-  
-  Annualized Volatility (AVO): captures overall risk exposure of the portfolio.
+We evaluate portfolio performance using both return and risk-adjusted measures to provide a comprehensive assessment of strategy effectiveness. These metrics capture different aspects of profitability, risk, and robustness across varying market conditions:
 
-Together, these metrics provide a holistic view of profitability, risk management, and strategy robustness across different market conditions.
+* **Cumulative Wealth (CW):** Measures the overall capital growth from the start to the end of the investment horizon, providing a straightforward view of total gains.
+
+* **Annualized Percentage Yield (APY):** Calculates annualized returns, allowing comparison of performance across strategies or time periods with different lengths.
+
+* **Certainty Equivalent Return (CER):** Quantifies the risk-adjusted return considering investors’ risk preferences, representing the guaranteed return an investor would accept instead of taking on risky assets.
+
+* **Annualized Sharpe Ratio (ASR):** Evaluates returns relative to total portfolio volatility, indicating how well a strategy compensates for the risk taken.
+
+* **Sortino Ratio (SoR):** Focuses specifically on downside risk, measuring return relative to harmful deviations below a target, which is more informative for risk-averse investors.
+
+* **Calmar Ratio (CR):** Compares average annual returns to the maximum drawdown, highlighting strategy performance under extreme market losses.
+
+* **Maximum Drawdown (MD):** Captures the largest peak-to-trough loss, showing the worst-case capital decline and risk exposure.
+
+* **Annualized Volatility (AVO):** Measures the overall variability of portfolio returns, reflecting the general riskiness of the strategy.
+
+Together, these metrics provide a holistic perspective, balancing absolute performance with various dimensions of risk, and helping to understand how strategies perform under normal and stressed market conditions.
+
 
 
