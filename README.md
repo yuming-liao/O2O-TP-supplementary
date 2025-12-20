@@ -70,6 +70,26 @@ We provide a detailed overview of the main parameters used in our experiments. A
 | `device`              | cuda (`cuda` / `cpu`)       | Device used for evaluation                |
 | `log_to_tb`           | True (`True` / `False`)     | Enable TensorBoard logging                |
 
+## Metric Rationale
 
+We evaluate performance using both return and risk-adjusted measures to comprehensively assess portfolio strategies:
+
+Cumulative Wealth (CW): measures overall capital growth over the investment horizon.
+
+Annualized Percentage Yield (APY): captures annualized returns.
+
+Certainty Equivalent Return (CER): quantifies risk-adjusted return based on investors’ risk preferences.
+
+Annualized Sharpe Ratio (ASR): evaluates return relative to volatility, reflecting risk-adjusted performance.
+
+Sortino Ratio (SoR): assesses downside-risk-adjusted return, focusing on negative deviations.
+
+Calmar Ratio (CR): compares returns relative to maximum drawdown, highlighting performance under extreme losses.
+
+Maximum Drawdown (MD): measures peak-to-trough loss, indicating potential worst-case capital decline.
+
+Annualized Volatility (AVO): captures overall risk exposure of the portfolio.
+
+Together, these metrics provide a holistic view of profitability, risk management, and strategy robustness across different market conditions.
 
 
