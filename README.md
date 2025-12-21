@@ -72,8 +72,6 @@ We provide a detailed overview of the main parameters used in our experiments. A
 
 ## Metric Rationale
 
-## Metric Rationale
-
 We evaluate portfolio performance using both return and risk-adjusted measures to provide a comprehensive assessment of strategy effectiveness. These metrics capture different aspects of profitability, risk, and robustness across varying market conditions:
 
 * **Cumulative Wealth (CW):** Measures the overall capital growth from the start to the end of the investment horizon, providing a straightforward view of total gains.
